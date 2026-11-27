@@ -1,37 +1,50 @@
 # VSC-Extensions
 
-A collection of personal Visual Studio Code extensions.
+Sammlung persönlicher Visual Studio Code Extensions.
 
-## Extensions
-
-### Rust Precise Folding
-
-Provides focused folding support for Rust documentation comments, functions, methods, and Rust brace blocks.
-
-See [`rust-precise-folding/README.md`](rust-precise-folding/README.md) for details.
-
-## Repository structure
+## Aufbau
 
 ```text
 VSC-Extensions/
-├── .github/
-│   └── workflows/
-│       └── release.yml
-├── rust-precise-folding/
-│   ├── .vscode/
-│   ├── src/
-│   ├── test/
-│   ├── .vscodeignore
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── tsconfig.test.json
-├── .gitignore
-├── LICENSE
-└── README.md
+├── .vscode/               # Launch- und Build-Tasks für alle Extensions
+├── extensions/            # Quellcode, ein Unterordner pro Extension
+│   └── extension-groups/
+├── releases/              # fertige .vsix-Pakete (versioniert)
+└── tsconfig.base.json     # gemeinsame TypeScript-Einstellungen
 ```
 
-Each extension remains self-contained. Repository-wide files such as the license and Git ignore rules are maintained at the repository root.
+## Extensions
 
-## Releases
+| Extension | Beschreibung |
+|-----------|--------------|
+| [extension-groups](extensions/extension-groups) | Gruppiert installierte Extensions nach Zweck. |
 
-The GitHub Actions workflow builds and tests every extension containing a `package.json`, creates the corresponding `.vsix` package, and creates a GitHub Release using the extension name and version.
+## Neue Version bauen
+
+```bash
+cd extensions/<name>
+npm install
+npm run package        # schreibt <name>-<version>.vsix nach releases/
+```
+
+Vorher die `version` in der `package.json` der Extension erhöhen, damit die
+alte `.vsix` nicht überschrieben wird.
+
+## Installieren
+
+```bash
+code --install-extension releases/<name>-<version>.vsix
+```
+
+## Neue Extension hinzufügen
+
+1. Ordner unter `extensions/` anlegen.
+2. Im `package`-Script der `package.json` `--out ../../releases/` an
+   `vsce package` anhängen.
+3. `tsconfig.json` von `../../tsconfig.base.json` erben lassen
+   (`"extends"`), nur `outDir`, `rootDir` und `include` selbst setzen.
+4. In `.vscode/launch.json` und `.vscode/tasks.json` im Root je einen Eintrag
+   für die neue Extension ergänzen (vorhandenen kopieren, Namen/Pfad ändern).
+
+Zum Debuggen das Repo-Root in VS Code öffnen, F5 drücken und im Debug-Menü
+die Extension auswählen.

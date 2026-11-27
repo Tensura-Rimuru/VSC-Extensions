@@ -1,0 +1,132 @@
+{
+  "name": "extension-groups",
+  "displayName": "Extension Groups",
+  "description": "Gruppiert installierte Extensions nach Zweck.",
+  "version": "0.2.0",
+  "publisher": "lorenz",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "extensionGroups.view",
+          "name": "Extension-Gruppen",
+          "icon": "media/groups.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "extensionGroups.moveToGroup",
+        "title": "In Gruppe verschieben…",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "extensionGroups.removeFromGroup",
+        "title": "Aus Gruppe entfernen",
+        "icon": "$(close)"
+      },
+      {
+        "command": "extensionGroups.renameGroup",
+        "title": "Gruppe umbenennen…",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "extensionGroups.openExtension",
+        "title": "Extension-Details öffnen"
+      },
+      {
+        "command": "extensionGroups.refresh",
+        "title": "Aktualisieren",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "extensionGroups.moveViewToExtensions",
+        "title": "Extension-Gruppen in den Extensions-Reiter verschieben",
+        "category": "Extension Groups"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "extensionGroups.refresh",
+          "when": "view == extensionGroups.view",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "extensionGroups.moveToGroup",
+          "when": "view == extensionGroups.view && viewItem =~ /^extension/",
+          "group": "inline@1"
+        },
+        {
+          "command": "extensionGroups.removeFromGroup",
+          "when": "view == extensionGroups.view && viewItem == extension.grouped",
+          "group": "inline@2"
+        },
+        {
+          "command": "extensionGroups.moveToGroup",
+          "when": "view == extensionGroups.view && viewItem =~ /^extension/",
+          "group": "1_group@1"
+        },
+        {
+          "command": "extensionGroups.removeFromGroup",
+          "when": "view == extensionGroups.view && viewItem == extension.grouped",
+          "group": "1_group@2"
+        },
+        {
+          "command": "extensionGroups.openExtension",
+          "when": "view == extensionGroups.view && viewItem =~ /^extension/",
+          "group": "2_open@1"
+        },
+        {
+          "command": "extensionGroups.renameGroup",
+          "when": "view == extensionGroups.view && viewItem == group",
+          "group": "inline@1"
+        },
+        {
+          "command": "extensionGroups.renameGroup",
+          "when": "view == extensionGroups.view && viewItem == group",
+          "group": "1_group@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "extensionGroups.removeFromGroup",
+          "when": "false"
+        },
+        {
+          "command": "extensionGroups.renameGroup",
+          "when": "false"
+        },
+        {
+          "command": "extensionGroups.openExtension",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --allow-missing-repository --out ../../releases/"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.0"
+  }
+}

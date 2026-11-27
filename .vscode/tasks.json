@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "compile: extension-groups",
+      "type": "shell",
+      "command": "npm run compile",
+      "options": { "cwd": "${workspaceFolder}/extensions/extension-groups" },
+      "problemMatcher": "$tsc",
+      "group": "build"
+    }
+  ]
+}

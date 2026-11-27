@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "extension-groups",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}/extensions/extension-groups"],
+      "outFiles": ["${workspaceFolder}/extensions/extension-groups/out/**/*.js"],
+      "preLaunchTask": "compile: extension-groups"
+    }
+  ]
+}

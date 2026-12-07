@@ -1,0 +1,50 @@
+{
+  "name": "signature-folding",
+  "displayName": "Signature Folding",
+  "description": "Faltet nur den Inhalt zwischen { und } – Signatur und beide Klammern bleiben sichtbar.",
+  "version": "0.1.0",
+  "publisher": "lorenz",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:rust",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:csharp"
+  ],
+  "contributes": {
+    "configurationDefaults": {
+      "[rust]": {
+        "editor.defaultFoldingRangeProvider": "lorenz.signature-folding"
+      },
+      "[typescript]": {
+        "editor.defaultFoldingRangeProvider": "lorenz.signature-folding"
+      },
+      "[typescriptreact]": {
+        "editor.defaultFoldingRangeProvider": "lorenz.signature-folding"
+      },
+      "[csharp]": {
+        "editor.defaultFoldingRangeProvider": "lorenz.signature-folding"
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/",
+    "package": "vsce package --allow-missing-repository --out ../../releases/"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.0"
+  }
+}

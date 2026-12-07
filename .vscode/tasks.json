@@ -8,6 +8,14 @@
       "options": { "cwd": "${workspaceFolder}/extensions/extension-groups" },
       "problemMatcher": "$tsc",
       "group": "build"
+    },
+    {
+      "label": "compile: signature-folding",
+      "type": "shell",
+      "command": "npm run compile",
+      "options": { "cwd": "${workspaceFolder}/extensions/signature-folding" },
+      "problemMatcher": "$tsc",
+      "group": "build"
     }
   ]
 }

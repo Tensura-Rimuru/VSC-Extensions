@@ -8,7 +8,8 @@ Sammlung persönlicher Visual Studio Code Extensions.
 VSC-Extensions/
 ├── .vscode/               # Launch- und Build-Tasks für alle Extensions
 ├── extensions/            # Quellcode, ein Unterordner pro Extension
-│   └── extension-groups/
+│   ├── extension-groups/
+│   └── signature-folding/
 ├── releases/              # fertige .vsix-Pakete (versioniert)
 └── tsconfig.base.json     # gemeinsame TypeScript-Einstellungen
 ```
@@ -18,6 +19,7 @@ VSC-Extensions/
 | Extension | Beschreibung |
 |-----------|--------------|
 | [extension-groups](extensions/extension-groups) | Gruppiert installierte Extensions nach Zweck. |
+| [signature-folding](extensions/signature-folding) | Faltet nur den Inhalt zwischen `{` und `}` – Signatur und Klammern bleiben sichtbar (Rust, TypeScript, C#). |
 
 ## Neue Version bauen
 

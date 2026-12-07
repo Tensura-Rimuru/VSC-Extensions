@@ -8,6 +8,14 @@
       "args": ["--extensionDevelopmentPath=${workspaceFolder}/extensions/extension-groups"],
       "outFiles": ["${workspaceFolder}/extensions/extension-groups/out/**/*.js"],
       "preLaunchTask": "compile: extension-groups"
+    },
+    {
+      "name": "signature-folding",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}/extensions/signature-folding"],
+      "outFiles": ["${workspaceFolder}/extensions/signature-folding/out/**/*.js"],
+      "preLaunchTask": "compile: signature-folding"
     }
   ]
 }
